@@ -2,6 +2,7 @@ import '../styles/globals.css';
 import type { AppProps } from 'next/app';
 import React from 'react';
 import dynamic from 'next/dynamic';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import { InkConfig } from 'useink';
 import { RococoContractsTestnet } from 'useink/chains';
 import { NotificationsProvider } from 'useink/notifications';
@@ -30,6 +31,7 @@ function App({ Component, pageProps }: AppProps) {
         <DappContextProvider>
           <CreateContextProvider>
             <Component {...pageProps} />
+            <SpeedInsights />
           </CreateContextProvider>
         </DappContextProvider>
       </NotificationsProvider>
